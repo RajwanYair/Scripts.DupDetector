@@ -1,0 +1,39 @@
+# APT Package Requirements for Duplicate Detector
+# These packages should be installed via apt-get on Debian/Ubuntu systems
+# On other systems, equivalent packages will be installed via pip
+
+# Core Python packages
+python3
+python3-pip
+python3-setuptools
+
+# YAML parsing
+python3-yaml
+
+# HTTP requests
+python3-requests
+
+# System utilities
+python3-psutil
+
+# GUI - Desktop (Tkinter)
+python3-tk
+
+# Progress bars
+python3-tqdm
+
+# Rich terminal output
+python3-rich
+
+# Testing framework
+python3-pytest
+python3-pytest-cov
+
+# Optional: High-performance packages (may not be available via apt)
+# These will fallback to pip if not found:
+# - xxhash (for fast hashing)
+# - blake3 (for cryptographic hashing)
+# - mmh3 (for MurmurHash in Bloom filters)
+# - fastapi (for web GUI)
+# - uvicorn (for serving web GUI)
+# - jinja2 (for web templates)

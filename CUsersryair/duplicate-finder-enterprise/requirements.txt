@@ -1,0 +1,97 @@
+# Enhanced Duplicate File Finder - Production Requirements
+# Version: 2.0.0 (Production Release - 2025-09-10)
+# Platform: Cross-platform (Windows, Linux, macOS, WSL)
+
+# ===================================================================
+# CORE REQUIREMENTS (Required for basic functionality)
+# ===================================================================
+
+# Configuration file support
+PyYAML>=6.0
+
+# System monitoring and process management
+psutil>=5.8.0
+
+# Enhanced console output and progress bars
+rich>=13.7.0
+
+# Safe file deletion to trash/recycle bin
+Send2Trash>=1.8.0
+
+# HTTP requests for webhook notifications
+requests>=2.31.0
+
+# Image processing for perceptual hashing
+Pillow>=10.0.0
+
+# Image hashing for duplicate detection
+ImageHash>=4.3.1
+
+# ===================================================================
+# PERFORMANCE REQUIREMENTS (Recommended for production)
+# ===================================================================
+
+# BLAKE3 hashing (47x faster than SHA-256)
+blake3>=0.3.4
+
+# Fast string similarity for fuzzy matching
+python-Levenshtein>=0.21.1
+
+# Audio fingerprinting for audio duplicates
+pyacoustid>=1.2.2
+
+# Numerical computations (required by several libraries)
+numpy>=1.24.0
+
+# ===================================================================
+# CLOUD STORAGE REQUIREMENTS (Optional - for cloud scanning)
+# ===================================================================
+
+# AWS S3 support
+# boto3>=1.34.0
+# botocore>=1.34.0
+
+# Azure Blob Storage support
+# azure-storage-blob>=12.19.0
+
+# Google Cloud Storage support
+# google-cloud-storage>=2.10.0
+
+# ===================================================================
+# GPU ACCELERATION (Optional - for enhanced performance)
+# ===================================================================
+
+# OpenCL support for GPU acceleration
+# pyopencl>=2023.1.4
+
+# Fast cryptographic hashing (recommended)
+blake3>=0.3.0
+
+# Image processing for perceptual hashing
+# Pillow>=8.0.0
+# ImageHash>=4.2.0
+
+# Audio fingerprinting
+# pyacoustid>=2.2.0
+
+# Fuzzy string matching
+# python-Levenshtein>=0.12.0
+
+# Cloud storage support
+# boto3>=1.20.0                    # AWS S3
+# azure-storage-blob>=12.0.0       # Azure Blob Storage
+# google-cloud-storage>=2.0.0      # Google Cloud Storage
+
+# GPU acceleration (advanced users)
+# pyopencl>=2021.2.0
+# numpy>=1.20.0
+
+# Development and testing
+# pytest>=6.0.0
+# pytest-cov>=2.0.0
+# black>=22.0.0
+# flake8>=4.0.0
+
+# Platform-specific packages (automatically handled by setup.py)
+# On Ubuntu/Debian, some packages can be installed via apt:
+# sudo apt install python3-yaml python3-pil python3-psutil python3-requests

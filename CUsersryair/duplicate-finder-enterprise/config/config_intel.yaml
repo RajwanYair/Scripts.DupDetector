@@ -1,0 +1,211 @@
+# Enhanced Duplicate File Finder Configuration - Intel Corporate Environment
+# Optimized for WSL deployment with Intel proxy settings
+# Generated: September 15, 2025
+
+# Scan Settings
+scan:
+  root_directory: "."
+  follow_symlinks: false
+  exclude_patterns:
+    - "*.tmp"
+    - "*.log"
+    - ".git/*"
+    - "node_modules/*"
+    - "__pycache__/*"
+    - "*.pyc"
+    - "*.pyo"
+    - ".vscode/*"
+    - ".idea/*"
+    - "Thumbs.db"
+    - ".DS_Store"
+    - "*.lnk"
+    - "System Volume Information/*"
+  include_patterns: []
+
+# Cloud Storage Settings (disabled for corporate security)
+cloud:
+  enabled: false
+  aws:
+    bucket: null
+    prefix: ""
+    region: "us-east-1"
+  azure:
+    container: null
+    prefix: ""
+  gcs:
+    bucket: null
+    prefix: ""
+
+# Performance Settings (optimized for WSL)
+performance:
+  block_size: 65536      # 64KB
+  mmap_threshold: 10485760  # 10MB
+  max_workers: 2         # Conservative for WSL
+  use_gpu: false         # Not available in WSL
+  chunk_size: 500        # Smaller batches for WSL
+
+# Hashing & Fingerprinting (optimized for compatibility)
+hashing:
+  algorithm: "sha256"    # More compatible than blake3
+  perceptual_enabled: false  # Disabled for performance
+  fuzzy_enabled: false      # Disabled for performance
+  content_sampling: true
+  sample_size: 8192
+
+# Enterprise Features Configuration - Intel Corporate
+enterprise:
+  enabled: true
+  
+  # Network Configuration with Intel Corporate Proxy
+  network:
+    network_timeout: 10    # Increased for corporate network latency
+    retry_attempts: 3      # Increased for corporate network reliability
+    connectivity_test_urls:
+      - "http://httpbin.org/get"     # Use HTTP for proxy testing
+      - "http://www.google.com"      # Fallback test
+      - "http://example.com"         # Simple test
+    
+    # Intel Corporate Proxy Configuration
+    proxy:
+      http: "http://proxy-dmz.intel.com:911"
+      https: "http://proxy-dmz.intel.com:912"  # Note: HTTP proxy for HTTPS traffic
+      socks: "socks5://proxy-dmz.intel.com:1080"
+      ftp: "ftp://proxy-dmz.intel.com:21"
+      all_proxy: "socks5://proxy-dmz.intel.com:1080"
+      no_proxy:
+        - "intel.com"
+        - ".intel.com"
+        - "localhost"
+        - "127.0.0.1"
+        - "127.0.0.0/8"
+        - "10.0.0.0/8"
+        - "192.168.0.0/16"
+        - "134.134.0.0/16"
+        - "::1"
+        - "fe80::/10"
+      username: null  # Set via environment variable PROXY_USERNAME if needed
+      password: null  # Set via environment variable PROXY_PASSWORD if needed
+      
+    # Package Manager Proxy Configuration
+    package_managers:
+      configure_pip: true
+      configure_apt: true
+      configure_git: true
+      configure_npm: false  # Only if Node.js is used
+      configure_curl: true
+      configure_wget: true
+  
+  # Security Configuration (enhanced for corporate environment)
+  security:
+    user_mode: true                    # Always run in user-space
+    selective_elevation: true          # Only elevate when absolutely necessary
+    validate_file_access: true        # Validate permissions before operations
+    backup_before_changes: true       # Create backups before destructive operations
+    enforce_read_only: false          # Allow modifications (configurable)
+    audit_trail: true                 # Enable audit logging
+    
+  # Performance Optimization (tuned for WSL + Corporate Network)
+  performance:
+    fast_execution: true               # Enable optimized execution
+    operation_timeout: 45              # 45 seconds for operations (corporate network)
+    max_retries: 3                     # 3 attempts for reliability
+    parallel_workers: 2                # Conservative for WSL environment
+    memory_optimization: true          # Enable memory optimizations
+    cache_optimization: true           # Enable intelligent caching
+    network_retry_delay: 2             # 2 seconds between retries
+    batch_processing: true             # Process files in batches
+    
+  # Error Resilience (comprehensive for enterprise)
+  error_handling:
+    continue_on_error: true            # Continue execution while collecting errors
+    categorize_errors: true            # Categorize errors by type and severity
+    comprehensive_reporting: true      # Generate detailed error reports
+    auto_recovery: true                # Attempt automatic recovery where possible
+    error_threshold: 100               # Maximum errors before stopping
+    warning_threshold: 500             # Maximum warnings before alerting
+    
+  # Corporate Environment Support
+  corporate:
+    detect_corporate_environment: true # Auto-detect corporate environments
+    configure_certificates: true      # Handle corporate certificates
+    audit_logging: true               # Enterprise audit logging
+    compliance_reporting: true        # Generate compliance reports
+    environment_name: "Intel Corporate WSL"
+    organization: "Intel Corporation"
+    deployment_type: "WSL User Environment"
+    
+  # Production Deployment
+  deployment:
+    validation_enabled: true          # Enable production validation
+    health_checks: true               # Enable health checks
+    monitoring: false                 # Monitoring disabled (user environment)
+    automatic_updates: false          # Automatic updates disabled (security)
+    backup_configuration: true       # Backup configurations before changes
+
+# Logging Configuration
+logging:
+  enabled: true
+  level: "INFO"                      # INFO level for corporate environment
+  file: "logs/duplicate_finder_intel.log"
+  max_size: "10MB"
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  console_output: true
+  color_output: true
+  enterprise_audit: true            # Enable enterprise audit logging
+
+# Output Configuration
+output:
+  format: "json"                     # Primary format
+  file: "duplicates_report_intel.json"
+  include_html: true                 # Generate HTML report
+  include_csv: true                  # Generate CSV report
+  timestamp: true                    # Include timestamps
+  detailed_report: true              # Include detailed analysis
+  summary_report: true               # Include summary statistics
+  enterprise_format: true           # Use enterprise reporting format
+
+# Cache Configuration
+cache:
+  enabled: true
+  directory: "~/.cache/dupfinder_intel"
+  max_size: "1GB"                    # 1GB cache limit
+  cleanup_interval: 86400            # Clean up daily (24 hours)
+  compression: true                  # Compress cache files
+  encryption: false                  # Encryption disabled (performance)
+
+# Temporary Files Configuration
+temp:
+  directory: "/tmp/dupfinder_intel"  # Linux temp directory
+  prefix: "dupfinder_intel_"
+  cleanup_on_exit: true
+  cleanup_on_start: true
+  max_temp_size: "500MB"            # Maximum temp space usage
+
+# Notification Settings (disabled for user environment)
+notifications:
+  enabled: false
+  email:
+    enabled: false
+  webhook:
+    enabled: false
+  desktop:
+    enabled: false
+
+# Advanced Configuration
+advanced:
+  memory_limit: "2GB"                # Memory limit for WSL
+  cpu_limit: 2                       # CPU core limit
+  io_priority: "normal"              # I/O priority
+  nice_level: 0                      # Process priority
+  max_open_files: 1024               # File descriptor limit
+  
+# Intel-Specific Settings
+intel:
+  corporate_mode: true
+  proxy_environment: "DMZ"
+  network_zone: "Corporate"
+  security_level: "Standard"
+  compliance_required: true
+  wsl_optimized: true
+  windows_integration: true

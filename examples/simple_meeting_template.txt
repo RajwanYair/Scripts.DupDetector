@@ -1,0 +1,42 @@
+
+SIMPLE MEETING SUMMARY TEMPLATE (PLAIN ASCII)
+-------------------------------------------------
+
+1. MEETING INFO
+Title:
+Date:
+Time:
+Organizer:
+Meeting Link:
+Recording Link:
+Transcript Link:
+
+2. ATTENDEES
+(Name - Role - Spoke: Yes/No)
+
+3. EXEC SUMMARY
+(2-3 sentences describing purpose, key points, decisions)
+
+4. TOPICS
+For each topic:
+- Topic Name:
+- Discussion:
+- Decisions:
+- Issues/Risks:
+
+5. ACTION ITEMS
+- Action:
+  Assigned To:
+  Due Date:
+  Notes:
+
+6. CHAT LOG (optional)
+Summary:
+Full Chat:
+
+7. LINKS
+Recording:
+Transcript:
+Channel:
+-------------------------------------------------
+END TEMPLATE

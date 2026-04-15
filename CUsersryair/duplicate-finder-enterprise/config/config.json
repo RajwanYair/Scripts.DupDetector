@@ -1,0 +1,127 @@
+{
+  "scan": {
+    "root_directory": ".",
+    "follow_symlinks": false,
+    "exclude_patterns": [
+      "*.tmp",
+      "*.log",
+      ".git/*",
+      "node_modules/*",
+      "__pycache__/*",
+      "*.pyc",
+      "*.pyo",
+      ".vscode/*",
+      ".idea/*",
+      "Thumbs.db",
+      ".DS_Store"
+    ],
+    "include_patterns": []
+  },
+  "cloud": {
+    "enabled": false,
+    "aws": {
+      "bucket": null,
+      "prefix": "",
+      "region": "us-east-1"
+    },
+    "azure": {
+      "container": null,
+      "prefix": ""
+    },
+    "gcs": {
+      "bucket": null,
+      "prefix": "",
+      "credentials_path": null
+    }
+  },
+  "performance": {
+    "block_size": 65536,
+    "mmap_threshold": 10485760,
+    "max_workers": null,
+    "use_gpu": false,
+    "chunk_size": 1000
+  },
+  "hashing": {
+    "algorithm": "blake3",
+    "use_perceptual": true,
+    "use_fuzzy": true,
+    "fuzzy_threshold": 0.85,
+    "image_hash_size": 8,
+    "audio_fingerprint": true
+  },
+  "output": {
+    "dry_run": false,
+    "interactive": false,
+    "verbose": false,
+    "generate_script": true,
+    "use_trash": true,
+    "reports": {
+      "json_file": "duplicates_report.json",
+      "csv_file": "duplicates_report.csv",
+      "html_file": "duplicates_report.html",
+      "detailed": true
+    },
+    "removal_script": {
+      "filename": null,
+      "backup_before_delete": true
+    }
+  },
+  "cache": {
+    "enabled": true,
+    "location": null,
+    "database_file": "dup_cache.db",
+    "max_age_days": 30,
+    "max_size": 104857600,
+    "compression": true,
+    "vacuum_on_startup": false
+  },
+  "temp": {
+    "directory": null,
+    "cleanup_on_exit": true,
+    "prefix": "dupfinder_"
+  },
+  "notifications": {
+    "email": {
+      "enabled": false,
+      "smtp_server": null,
+      "smtp_port": 587,
+      "use_tls": true,
+      "to_addresses": [],
+      "subject_prefix": "[DupFinder]"
+    },
+    "webhook": {
+      "enabled": false,
+      "timeout": 30,
+      "retry_count": 3
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": null,
+    "max_file_size": 10485760,
+    "backup_count": 5,
+    "console_colors": true
+  },
+  "advanced": {
+    "memory_limit_mb": 1024,
+    "progress_update_interval": 100,
+    "parallel_io": true,
+    "parallel_cpu": true,
+    "checksum_verification": true,
+    "metadata_extraction": true,
+    "symlink_handling": "skip"
+  },
+  "security": {
+    "validate_paths": true,
+    "max_path_length": 4096,
+    "allowed_extensions": [],
+    "blocked_extensions": [
+      ".exe",
+      ".bat",
+      ".cmd",
+      ".scr"
+    ],
+    "safe_mode": false
+  }
+}

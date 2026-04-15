@@ -1,0 +1,288 @@
+# Duplicate Finder Configuration File
+# ===========================================
+
+# Scan Settings
+scan:
+  root_directory: "."
+  follow_symlinks: false
+  exclude_patterns:
+    - "*.tmp"
+    - "*.log"
+    - ".git/*"
+    - "node_modules/*"
+    - "__pycache__/*"
+    - "*.pyc"
+    - "*.pyo"
+    - ".vscode/*"
+    - ".idea/*"
+    - "Thumbs.db"
+    - ".DS_Store"
+  include_patterns: [] # If specified, only these patterns will be included
+
+# Cloud Storage Settings
+cloud:
+  enabled: false
+  aws:
+    bucket: null
+    prefix: ""
+    region: "us-east-1"
+    access_key_id: null # Set via environment variable AWS_ACCESS_KEY_ID
+    secret_access_key: null # Set via environment variable AWS_SECRET_ACCESS_KEY
+  azure:
+    container: null
+    connection_string: null # Set via environment variable AZURE_STORAGE_CONNECTION_STRING
+    prefix: ""
+  gcs:
+    bucket: null
+    prefix: ""
+    credentials_path: null # Path to service account JSON file
+
+# Performance Settings
+performance:
+  block_size: 65536 # 64KB
+  mmap_threshold: 10485760 # 10MB
+  max_workers: null # null = auto-detect (CPU count - 1)
+  use_gpu: false
+  chunk_size: 1000 # Files to process in each batch
+
+# Hashing & Fingerprinting (Sprint 1 Enhanced)
+hashing:
+  algorithm: "xxhash" # xxhash (fastest, 10x), blake3, sha256, sha1, md5
+  parallel_hashing: true # Enable parallel hashing (4-16x speedup)
+  num_threads: 0 # 0 = auto-detect CPU cores
+
+  # High-Performance Options (Sprint 1)
+  use_high_performance: true # Use high-performance hasher module
+  adaptive_selection: true # Auto-select algorithm based on workload
+  memory_mapped_io: true # Use mmap for files >10MB
+
+# Advanced Deduplication (Sprint 1)
+advanced_dedup:
+  # Bloom Filter Pre-filtering (1000x faster duplicate checks)
+  use_bloom_filter: true
+  bloom_filter_size: 10000000 # 10M elements (~12.5MB RAM)
+  bloom_false_positive_rate: 0.001 # 0.1% false positive rate
+
+  # Content-Defined Chunking (for large file deduplication)
+  use_content_chunking: false # Enable for files >100MB
+  chunk_algorithm: "fastcdc" # fastcdc, rabin
+  chunk_size_avg: 65536 # 64KB average chunk size
+  chunk_size_min: 32768 # 32KB minimum
+  chunk_size_max: 131072 # 128KB maximum
+
+  # Near-Duplicate Detection (using LSH/MinHash)
+  near_duplicate_detection: false # Enable semantic similarity
+  similarity_threshold: 0.90 # 90% similarity = near-duplicate
+  lsh_num_perm: 128 # Number of MinHash permutations
+
+  # Incremental Scanning (change detection)
+  incremental_scan: true # Only rescan changed files
+  cache_enabled: true # Cache file hashes
+  cache_max_age_days: 30 # Invalidate cache after 30 days
+
+# GPU Acceleration (Sprint 1 - Optional)
+gpu:
+  enabled: false # Requires pycuda or pyopencl
+  backend: "auto" # auto, cuda, opencl, cpu
+  batch_size: 1000 # Files per GPU batch
+  prefer_cuda: true # Prefer CUDA over OpenCL
+  fallback_to_cpu: true # Graceful degradation if no GPU
+
+# Performance Profiling
+profiling:
+  enabled: false # Enable performance profiling
+  output_file: "performance_profile.json"
+  detailed_metrics: true # Include detailed timing breakdown
+
+# Enterprise Features Configuration
+enterprise:
+  enabled: true
+
+  # Network Configuration
+  network:
+    network_timeout: 5 # Fast execution: 5 seconds
+    retry_attempts: 2 # Maximum 2 attempts
+    connectivity_test_urls:
+      - "https://www.google.com"
+      - "https://httpbin.org/get"
+      - "https://jsonplaceholder.typicode.com/posts/1"
+
+    # Proxy Configuration for Corporate Environments
+    proxy:
+      http: null # Auto-detect or set manually
+      https: null # Auto-detect or set manually
+      socks: null # SOCKS5 proxy if needed
+      no_proxy: # Bypass proxy for these domains
+        - "localhost"
+        - "127.0.0.1"
+        - "*.local"
+        - "*.internal"
+      username: null # Set via environment variable PROXY_USERNAME
+      password: null # Set via environment variable PROXY_PASSWORD
+
+    # Package Manager Proxy Configuration
+    package_managers:
+      configure_pip: true
+      configure_apt: true # Linux only
+      configure_npm: false # If Node.js is used
+
+  # Security Configuration
+  security:
+    user_mode: true # Default to user-space execution
+    selective_elevation: true # Only elevate when absolutely necessary
+    validate_file_access: true # Validate file permissions before operations
+    backup_before_changes: true # Create backups before destructive operations
+
+  # Performance Optimization
+  performance:
+    fast_execution: true # Enable fast execution mode
+    operation_timeout: 30 # 30 seconds for operations
+    max_retries: 2 # Maximum retry attempts
+    parallel_workers: 4 # Number of parallel workers
+    memory_optimization: true # Enable memory optimizations
+    cache_optimization: true # Enable intelligent caching
+
+  # Error Resilience
+  error_handling:
+    continue_on_error: true # Continue execution while collecting errors
+    categorize_errors: true # Categorize errors by type and severity
+    comprehensive_reporting: true # Generate detailed error reports
+    auto_recovery: true # Attempt automatic recovery where possible
+
+  # Corporate Environment Support
+  corporate:
+    detect_corporate_environment: true # Auto-detect corporate environments
+    configure_certificates: true # Handle corporate certificates
+    audit_logging: false # Enterprise audit logging (requires privileges)
+    compliance_reporting: false # Generate compliance reports
+
+  # Production Deployment
+  deployment:
+    validation_enabled: true # Enable production validation
+    health_checks: true # Enable health checks
+    monitoring: false # Enable monitoring (requires setup)
+    automatic_updates: false # Enable automatic updates
+  use_perceptual: true
+  use_fuzzy: true
+  fuzzy_threshold: 0.85
+  image_hash_size: 8
+  audio_fingerprint: true
+
+# Output Settings
+output:
+  dry_run: false
+  interactive: false
+  verbose: false
+  generate_script: true
+  use_trash: true
+  reports:
+    json_file: "duplicates_report.json"
+    csv_file: "duplicates_report.csv"
+    html_file: "duplicates_report.html"
+    detailed: true
+  removal_script:
+    filename: null # Auto-generate based on OS
+    backup_before_delete: true
+
+# Cache Settings
+cache:
+  enabled: true
+  location: null # null = use cross-platform cache directory, or specify custom path
+  database_file: "dup_cache.db"
+  max_age_days: 30
+  max_size: 104857600 # 100 MB
+  compression: true
+  vacuum_on_startup: false
+
+# Database Settings (Sprint 3 - Enterprise)
+database:
+  enabled: true # Enable persistent database storage
+  type: "sqlite" # sqlite (default, no dependencies) or postgresql (enterprise)
+  
+  # SQLite Configuration
+  sqlite:
+    path: "data/duplicates.db" # Database file location
+    wal_mode: true # Write-Ahead Logging for better concurrency
+    cache_size_mb: 64 # SQLite cache size
+    
+  # PostgreSQL Configuration (optional, enterprise)
+  postgresql:
+    enabled: false
+    host: "localhost"
+    port: 5432
+    database: "duplicates"
+    user: "postgres"
+    password: null # Set via environment variable DB_PASSWORD
+    pool_size: 10 # Connection pool size
+    max_overflow: 20 # Maximum overflow connections
+    
+  # Database Features
+  features:
+    scan_history: true # Store scan history for analytics
+    ml_features: true # Store ML features and embeddings
+    user_actions: true # Track user actions for learning
+    incremental_updates: true # Support incremental database updates
+    
+  # Maintenance
+  maintenance:
+    auto_vacuum: true # Automatic database maintenance
+    vacuum_interval_days: 7 # Run VACUUM every N days
+    backup_enabled: true # Enable automatic backups
+    backup_path: "data/backups" # Backup directory
+    backup_retention_days: 30 # Keep backups for N days
+    backup_schedule: "daily" # daily, weekly, monthly
+
+# Temporary Directory Settings
+temp:
+  directory: null # null = use cross-platform temp directory (/tmp on Linux, C:\temp on Windows)
+  cleanup_on_exit: true
+  prefix: "dupfinder_"
+
+# Notifications
+notifications:
+  email:
+    enabled: false
+    smtp_server: null
+    smtp_port: 587
+    use_tls: true
+    username: null # Set via environment variable SMTP_USERNAME
+    password: null # Set via environment variable SMTP_PASSWORD
+    to_addresses: []
+    from_address: null
+    subject_prefix: "[DupFinder]"
+  webhook:
+    enabled: false
+    url: null # Set via environment variable WEBHOOK_URL
+    timeout: 30
+    retry_count: 3
+
+# Logging Settings
+logging:
+  level: "INFO" # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: null # null = console only, or specify filename
+  max_file_size: 10485760 # 10MB
+  backup_count: 5
+  console_colors: true
+
+# Advanced Features
+advanced:
+  memory_limit_mb: 1024 # Maximum memory usage in MB
+  progress_update_interval: 100 # Update progress every N files
+  parallel_io: true
+  parallel_cpu: true
+  checksum_verification: true
+  metadata_extraction: true
+  symlink_handling: "skip" # skip, follow, report
+
+# Security Settings
+security:
+  validate_paths: true
+  max_path_length: 4096
+  allowed_extensions: [] # Empty = all allowed
+  blocked_extensions:
+    - ".exe"
+    - ".bat"
+    - ".cmd"
+    - ".scr"
+  safe_mode: false # If true, only read operations allowed

@@ -1,0 +1,146 @@
+# Duplicate Detector - Python Dependencies
+# Universal Project Enhancement Framework v11.0.0
+# 
+# IMPORTANT: Prefer system packages (apt) over pip!
+# See apt-packages.txt for system package installation
+#
+# Install with: pip install -r requirements.txt
+# System-wide: pip install --system -r requirements.txt (avoid using venv)
+
+# ===================================================================
+# CORE REQUIREMENTS
+# ===================================================================
+
+# YAML Configuration Support
+# APT ALTERNATIVE: sudo apt install python3-yaml
+PyYAML>=6.0.2
+
+# System Monitoring
+# APT ALTERNATIVE: sudo apt install python3-psutil
+psutil>=6.1.1
+
+# HTTP Requests (for webhooks, notifications)
+# APT ALTERNATIVE: sudo apt install python3-requests
+requests>=2.32.3
+
+# Safe file deletion to trash/recycle bin
+# PREFER PIP: Not available in apt repositories
+Send2Trash>=1.8.3
+
+# ===================================================================
+# HIGH-PERFORMANCE HASHING (Sprint 1 Phase 1)
+# ===================================================================
+
+# xxHash - Ultra-fast non-cryptographic hashing (50-100x faster than MD5)
+# PREFER PIP: Latest performance optimizations
+xxhash>=3.5.0
+
+# BLAKE3 - Multithreaded cryptographic hashing
+# PREFER PIP: Latest performance optimizations
+blake3>=0.4.1
+
+# ===================================================================
+# ADVANCED DEDUPLICATION (Sprint 1 Phase 2)
+# ===================================================================
+
+# MurmurHash3 - Fast hashing for Bloom filters and LSH
+# PREFER PIP: Widely used, battle-tested
+mmh3>=5.0.1
+
+# ===================================================================
+# PERFORMANCE OPTIMIZATION (Sprint 2 Phase 6)
+# ===================================================================
+
+# GPU Utilities - For hardware detection and GPU management
+# PREFER PIP: Python-specific GPU utilities
+GPUtil>=1.4.0
+
+# ===================================================================
+# CLI REQUIREMENTS
+# ===================================================================
+
+# Progress bars for CLI
+# PREFER PIP: tqdm receives frequent updates
+tqdm>=4.67.1
+
+# Rich console output and formatting
+# PREFER PIP: rich receives frequent updates
+rich>=13.9.4
+
+# ===================================================================
+# GUI REQUIREMENTS
+# ===================================================================
+
+# Tkinter comes with Python (python3-tk via apt)
+
+# Web GUI Framework
+# FastAPI (preferred - modern, async)
+fastapi>=0.115.6
+uvicorn[standard]>=0.34.0
+# APT ALTERNATIVE: None available, use pip
+
+# Jinja2 for HTML templating
+# APT ALTERNATIVE: sudo apt install python3-jinja2
+jinja2>=3.1.5
+
+# ===================================================================
+# DUPLICATE DETECTION FEATURES
+# ===================================================================
+
+# Image processing for perceptual hashing
+# APT ALTERNATIVE: sudo apt install python3-pil or python3-pillow
+Pillow>=11.1.0
+
+# Image hashing for duplicate detection
+# PREFER PIP: Not available in most apt repositories
+ImageHash>=4.3.1
+
+# ===================================================================
+# MACHINE LEARNING / AI FEATURES (Sprint 2)
+# ===================================================================
+
+# Machine learning framework
+# APT ALTERNATIVE: sudo apt install python3-sklearn
+scikit-learn>=1.3.0
+
+# Numerical computing
+# APT ALTERNATIVE: sudo apt install python3-numpy
+numpy>=1.24.0
+
+# Optional: Advanced ML features
+# sentence-transformers>=2.2.0  # Text embeddings (large download)
+# torch>=2.0.0  # PyTorch for deep learning (large download)
+
+# File type detection using magic numbers
+# APT ALTERNATIVE: sudo apt install python3-magic
+python-magic>=0.4.27
+
+# For model persistence
+# APT ALTERNATIVE: sudo apt install python3-joblib
+joblib>=1.3.0
+
+# ===================================================================
+# OPTIONAL FEATURES
+# ===================================================================
+
+# Fuzzy string matching
+# APT ALTERNATIVE: python3-fuzzywuzzy (older version)
+# PREFER PIP for latest version
+fuzzywuzzy>=0.18.0
+python-Levenshtein>=0.26.1
+
+# PDF text extraction (optional)
+# APT ALTERNATIVE: python3-pypdf2
+PyPDF2>=3.0.1
+
+# ===================================================================
+# TESTING AND DEVELOPMENT
+# ===================================================================
+
+# Testing framework
+# APT ALTERNATIVE: sudo apt install python3-pytest
+pytest>=8.3.4
+
+# Code coverage
+# APT ALTERNATIVE: sudo apt install python3-pytest-cov
+pytest-cov>=6.0.0
