@@ -17,7 +17,7 @@ PyYAML>=6.0.2
 
 # System Monitoring
 # APT ALTERNATIVE: sudo apt install python3-psutil
-psutil>=6.1.1
+psutil>=7.2.2
 
 # HTTP Requests (for webhooks, notifications)
 # APT ALTERNATIVE: sudo apt install python3-requests
