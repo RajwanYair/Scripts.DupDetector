@@ -45,7 +45,7 @@ blake3>=0.4.1
 
 # MurmurHash3 - Fast hashing for Bloom filters and LSH
 # PREFER PIP: Widely used, battle-tested
-mmh3>=5.0.1
+mmh3>=5.2.1
 
 # ===================================================================
 # PERFORMANCE OPTIMIZATION (Sprint 2 Phase 6)
