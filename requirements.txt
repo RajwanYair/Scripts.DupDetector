@@ -21,7 +21,7 @@ psutil>=6.1.1
 
 # HTTP Requests (for webhooks, notifications)
 # APT ALTERNATIVE: sudo apt install python3-requests
-requests>=2.32.3
+requests>=2.33.1
 
 # Safe file deletion to trash/recycle bin
 # PREFER PIP: Not available in apt repositories
