@@ -75,13 +75,13 @@ rich>=13.9.4
 
 # Web GUI Framework
 # FastAPI (preferred - modern, async)
-fastapi>=0.115.6
-uvicorn[standard]>=0.34.0
+fastapi>=0.136.1
+uvicorn[standard]>=0.46.0
 # APT ALTERNATIVE: None available, use pip
 
 # Jinja2 for HTML templating
 # APT ALTERNATIVE: sudo apt install python3-jinja2
-jinja2>=3.1.5
+jinja2>=3.1.6
 
 # ===================================================================
 # DUPLICATE DETECTION FEATURES
