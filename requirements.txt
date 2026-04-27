@@ -89,7 +89,7 @@ jinja2>=3.1.5
 
 # Image processing for perceptual hashing
 # APT ALTERNATIVE: sudo apt install python3-pil or python3-pillow
-Pillow>=11.1.0
+Pillow>=12.2.0
 
 # Image hashing for duplicate detection
 # PREFER PIP: Not available in most apt repositories
@@ -105,7 +105,7 @@ scikit-learn>=1.3.0
 
 # Numerical computing
 # APT ALTERNATIVE: sudo apt install python3-numpy
-numpy>=1.24.0
+numpy>=2.4.4
 
 # Optional: Advanced ML features
 # sentence-transformers>=2.2.0  # Text embeddings (large download)
