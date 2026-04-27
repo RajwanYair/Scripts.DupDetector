@@ -37,7 +37,7 @@ xxhash>=3.5.0
 
 # BLAKE3 - Multithreaded cryptographic hashing
 # PREFER PIP: Latest performance optimizations
-blake3>=0.4.1
+blake3>=1.0.8
 
 # ===================================================================
 # ADVANCED DEDUPLICATION (Sprint 1 Phase 2)
