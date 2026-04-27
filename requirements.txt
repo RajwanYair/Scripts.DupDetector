@@ -117,7 +117,7 @@ python-magic>=0.4.27
 
 # For model persistence
 # APT ALTERNATIVE: sudo apt install python3-joblib
-joblib>=1.3.0
+joblib>=1.5.3
 
 # ===================================================================
 # OPTIONAL FEATURES
