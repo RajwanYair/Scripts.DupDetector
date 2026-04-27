@@ -139,8 +139,8 @@ PyPDF2>=3.0.1
 
 # Testing framework
 # APT ALTERNATIVE: sudo apt install python3-pytest
-pytest>=8.3.4
+pytest>=9.0.3
 
 # Code coverage
 # APT ALTERNATIVE: sudo apt install python3-pytest-cov
-pytest-cov>=6.0.0
+pytest-cov>=7.1.0
