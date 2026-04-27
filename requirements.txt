@@ -25,7 +25,7 @@ requests>=2.32.3
 
 # Safe file deletion to trash/recycle bin
 # PREFER PIP: Not available in apt repositories
-Send2Trash>=1.8.3
+Send2Trash>=2.1.0
 
 # ===================================================================
 # HIGH-PERFORMANCE HASHING (Sprint 1 Phase 1)
