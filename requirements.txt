@@ -65,7 +65,7 @@ tqdm>=4.67.1
 
 # Rich console output and formatting
 # PREFER PIP: rich receives frequent updates
-rich>=13.9.4
+rich>=15.0.0
 
 # ===================================================================
 # GUI REQUIREMENTS
